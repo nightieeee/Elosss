@@ -1,0 +1,449 @@
+/* ===========================
+   TEMEL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(135deg,#ffd9ea,#ece2ff,#dff8ff);
+
+    min-height:100svh;
+    min-height:100dvh;
+
+    overflow-x:hidden;
+
+    color:#333;
+
+    position:relative;
+
+}
+
+/* ===========================
+   YILDIZLAR
+=========================== */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-3;
+
+}
+
+/* ===========================
+   PARILTILAR
+=========================== */
+
+.blob{
+
+position:fixed;
+
+border-radius:50%;
+
+filter:blur(100px);
+
+opacity:.45;
+
+animation:blobMove 10s ease-in-out infinite;
+
+z-index:-2;
+
+}
+
+.blob1{
+
+width:280px;
+height:280px;
+
+background:#ff9fd2;
+
+top:-80px;
+left:-80px;
+
+}
+
+.blob2{
+
+width:300px;
+height:300px;
+
+background:#bca8ff;
+
+right:-120px;
+top:30%;
+
+animation-delay:3s;
+
+}
+
+.blob3{
+
+width:250px;
+height:250px;
+
+background:#a7e7ff;
+
+bottom:-90px;
+left:40%;
+
+animation-delay:6s;
+
+}
+
+@keyframes blobMove{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(40px);
+
+}
+
+}
+
+/* ===========================
+   ANA ALAN
+=========================== */
+
+.container{
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+padding:
+
+30px
+16px
+60px;
+
+}
+
+.card{
+
+width:100%;
+
+max-width:520px;
+
+background:rgba(255,255,255,.25);
+
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.45);
+
+border-radius:28px;
+
+padding:28px;
+
+box-shadow:
+
+0 20px 45px rgba(0,0,0,.15);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* ===========================
+   BAŞLIK
+=========================== */
+
+header{
+
+text-align:center;
+
+}
+
+#title{
+
+font-size:42px;
+
+color:#7d4bff;
+
+font-weight:700;
+
+opacity:0;
+
+transform:translateY(-30px);
+
+animation:title .8s forwards;
+
+}
+
+#subtitle{
+
+margin-top:10px;
+
+font-size:28px;
+
+font-weight:600;
+
+opacity:0;
+
+animation:title .8s .35s forwards;
+
+}
+
+header p{
+
+margin-top:10px;
+
+font-size:15px;
+
+color:#666;
+
+opacity:0;
+
+animation:title .8s .7s forwards;
+
+}
+
+@keyframes title{
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   OYUNLAR
+=========================== */
+
+.games{
+
+margin-top:30px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:14px;
+
+}
+
+.game{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+padding:15px;
+
+background:rgba(255,255,255,.45);
+
+border-radius:18px;
+
+text-decoration:none;
+
+color:#222;
+
+transition:.25s;
+
+}
+
+.game:hover{
+
+transform:translateY(-3px);
+
+background:white;
+
+}
+
+.game img{
+
+width:56px;
+
+height:56px;
+
+border-radius:14px;
+
+object-fit:cover;
+
+flex-shrink:0;
+
+}
+
+.game h3{
+
+font-size:18px;
+
+}
+
+.game span{
+
+font-size:13px;
+
+color:#666;
+
+}
+
+/* ===========================
+   ALT KISIM
+=========================== */
+
+.bottom{
+
+margin-top:30px;
+
+height:120px;
+
+position:relative;
+
+}
+
+#noButton{
+
+position:absolute;
+
+left:50%;
+
+top:20px;
+
+transform:translateX(-50%);
+
+padding:15px 28px;
+
+border:none;
+
+border-radius:16px;
+
+background:#ff6c93;
+
+color:white;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.18s;
+
+z-index:5;
+
+}
+
+/* ===========================
+   MESAJ
+=========================== */
+
+#message{
+    position:absolute;
+
+    font-size:28px;
+    font-weight:700;
+
+    color:#ff2d73;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px white;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:.25s;
+
+    z-index:999;
+}
+
+/* ===========================
+   MOBİL
+=========================== */
+
+@media (max-width:600px){
+
+.container{
+
+padding:18px 12px 40px;
+
+}
+
+.card{
+
+padding:20px;
+
+border-radius:22px;
+
+}
+
+#title{
+
+font-size:34px;
+
+}
+
+#subtitle{
+
+font-size:22px;
+
+}
+
+.game{
+
+padding:13px;
+
+gap:12px;
+
+}
+
+.game img{
+
+width:46px;
+
+height:46px;
+
+}
+
+.game h3{
+
+font-size:17px;
+
+}
+
+.game span{
+
+font-size:12px;
+
+}
+
+#noButton{
+
+font-size:16px;
+
+padding:13px 20px;
+
+}
+
+}
